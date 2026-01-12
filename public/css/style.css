@@ -1,0 +1,272 @@
+/* public/css/style.css */
+
+:root {
+    --primary: #800000; /* Maroon */
+    --primary-glow: #ff0000; /* Lighter Red for Neon */
+    --text-light: #f0f0f0;
+    --glass-bg: rgba(0, 0, 0, 0.65); /* Hitam transparan */
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    /* Background Image Global (Lobby Hotel Mewah Dark) */
+    background: url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1920&auto=format&fit=crop")
+        no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-light);
+    font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+}
+
+/* Overlay hitam supaya teks tetap terbaca */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Gelapkan gambar 70% */
+    z-index: -1;
+}
+
+/* --- GLASSMORPHISM UTILITY (Kunci Desain Modern) --- */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px); /* Efek Blur di belakang elemen */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 16px;
+}
+
+/* --- ANIMASI NEON BUTTON --- */
+.btn-neon {
+    background: transparent;
+    color: #fff;
+    border: 2px solid var(--primary);
+    padding: 12px 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-neon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    z-index: -1;
+    transition: all 0.4s ease;
+}
+
+/* Saat Hover: Efek Neon Menyala */
+.btn-neon:hover {
+    color: #fff;
+    box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary-glow);
+    text-shadow: 0 0 5px #fff;
+    border-color: var(--primary-glow);
+}
+
+.btn-neon:hover::before {
+    width: 100%;
+}
+
+/* --- CARD ANIMATIONS --- */
+.card-hover-effect {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-10px); /* Naik ke atas saat hover */
+    box-shadow: 0 15px 30px rgba(128, 0, 0, 0.3); /* Bayangan Maroon */
+    border-color: var(--primary);
+}
+
+/* --- STATUS BADGES (Dashboard) --- */
+.badge-status {
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.status-confirmed {
+    background-color: rgba(25, 135, 84, 0.2);
+    color: #20c997;
+    border: 1px solid #20c997;
+}
+.status-pending {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid #ffc107;
+}
+.status-cancelled {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+/* Navbar Clean */
+.navbar {
+    background: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(128, 0, 0, 0.5);
+}
+
+/* Table Transparent */
+.table-glass {
+    color: white;
+}
+.table-glass th,
+.table-glass td {
+    background: transparent !important;
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* --- FIX FOOTER STICKY (Ganti rule body yang lama dengan ini) --- */
+body {
+    background: url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1920&auto=format&fit=crop")
+        no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-light);
+    font-family: "Segoe UI", sans-serif;
+
+    /* Flexbox Magic untuk Footer */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Pastikan konten utama mengisi ruang kosong agar footer terdorong ke bawah */
+.main-wrapper {
+    flex: 1;
+}
+
+/* --- UPDATE STATUS HISTORY --- */
+.status-lunas {
+    background-color: rgba(25, 135, 84, 0.2);
+    color: #20c997;
+    border: 1px solid #20c997;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-selesai {
+    background-color: rgba(13, 110, 253, 0.2); /* Biru Transparan */
+    color: #6ea8fe;
+    border: 1px solid #6ea8fe;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* --- MODAL GLASS STYLE --- */
+.modal-content.glass {
+    background: rgba(20, 20, 20, 0.95); /* Lebih gelap untuk modal */
+    border: 1px solid var(--primary);
+    color: white;
+}
+.modal-header,
+.modal-footer {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.btn-close {
+    filter: invert(1); /* Ubah warna tombol close jadi putih */
+}
+/* --- MOBILE RESPONSIVE RULES (Taruh di paling bawah file style.css) --- */
+
+@media (max-width: 768px) {
+    /* 1. Perkecil Typography agar tidak memakan layar */
+    h1.display-1 {
+        font-size: 3rem !important;
+    }
+    h1.display-4 {
+        font-size: 2.5rem !important;
+    }
+    h2 {
+        font-size: 1.8rem !important;
+    }
+    .lead {
+        font-size: 1rem !important;
+    }
+
+    /* 2. Kurangi Padding pada Container Glass */
+    .glass.p-5,
+    .glass.p-4 {
+        padding: 1.5rem !important; /* Dari 3rem jadi 1.5rem */
+    }
+
+    /* 3. Navbar Mobile: Buat background solid saat menu dibuka */
+    .navbar-collapse {
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 10px;
+        border: 1px solid var(--primary);
+    }
+
+    .navbar-nav .nav-link {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* 4. Tabel Scrollable & Rapi */
+    .table-responsive {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        /* Custom Scrollbar untuk Mobile */
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary) transparent;
+    }
+
+    /* Mencegah teks tabel turun baris (wrap) yang bikin jelek */
+    .table-glass td,
+    .table-glass th {
+        white-space: nowrap;
+        font-size: 0.9rem;
+    }
+
+    /* 5. Tombol Aksi di Tabel agar tidak numpuk */
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+
+    /* 6. Form Login Mobile */
+    .col-md-5.col-lg-4 {
+        width: 100%; /* Login card jadi full width di HP */
+        padding: 0 15px;
+    }
+    /* Tombol Pesan Melayang (Floating Action Button style) */
+    .mobile-fab-container {
+        display: none; /* Sembunyi di desktop */
+    }
+
+    @media (max-width: 768px) {
+        .btn-neon {
+            width: 100%; /* Tombol neon jadi full width */
+            margin-bottom: 10px;
+        }
+
+        /* Perbaiki posisi Background Image di HP agar tidak zoom terlalu dalam */
+        body {
+            background-attachment: scroll; /* Fixed bikin berat di beberapa browser HP */
+            background-position: center top;
+        }
+    }
+}
+/* Paksa Ikon Hamburger Menu jadi Putih Solid */
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    opacity: 1 !important;
+}
